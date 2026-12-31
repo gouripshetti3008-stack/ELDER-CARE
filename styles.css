@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --primary-blue: #0b5ed7;
   --primary-blue-bright: #1363df;
@@ -265,27 +269,6 @@ body {
 .mobile-menu.open {
   max-height: 360px;
   opacity: 1;
-}
-
-/* Login Modal transition */
-.modal-backdrop {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-
-.modal-backdrop.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.modal-card {
-  transform: translateY(14px) scale(0.98);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.modal-backdrop.open .modal-card {
-  transform: translateY(0) scale(1);
 }
 
 /* Subtle entrance animation */

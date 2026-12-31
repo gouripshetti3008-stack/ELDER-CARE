@@ -7,8 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll("[data-nav-link]");
   const loginModal = document.getElementById("login-modal");
   const openLoginButtons = document.querySelectorAll("[data-open-login]");
-  const closeLoginButtons = document.querySelectorAll("[data-close-login]");
-  const loginForm = document.getElementById("login-form");
   const toast = document.getElementById("toast");
 
   // Sticky header shadow on scroll
@@ -25,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Mobile hamburger toggle
   const setMenuOpen = (isOpen) => {
     mobileMenu.classList.toggle("open", isOpen);
+    mobileMenu.inert = !isOpen;
     mobileToggle.setAttribute("aria-expanded", String(isOpen));
     iconMenu.classList.toggle("hidden", isOpen);
     iconClose.classList.toggle("hidden", !isOpen);
@@ -46,6 +45,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!sectionEl) {
         e.preventDefault();
         showToast(`${link.textContent.trim()} section preview — coming soon.`);
+        setMenuOpen(false);
+        return;
       }
 
       navLinks.forEach((item) => {
@@ -76,42 +77,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2800);
   };
 
-  // Login modal helpers
-  const openModal = () => {
-    loginModal.classList.add("open");
-    loginModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => {
-      document.getElementById("login-email")?.focus();
-    }, 100);
-  };
-
-  const closeModal = () => {
-    loginModal.classList.remove("open");
-    loginModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  };
-
-  openLoginButtons.forEach((btn) => btn.addEventListener("click", openModal));
-  closeLoginButtons.forEach((btn) => btn.addEventListener("click", closeModal));
-
-  loginModal?.addEventListener("click", (e) => {
-    if (e.target === loginModal) closeModal();
+  openLoginButtons.forEach((button) => {
+    button.addEventListener("click", () => loginModal.showModal());
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (loginModal.classList.contains("open")) closeModal();
-      if (mobileMenu.classList.contains("open")) setMenuOpen(false);
+    if (e.key === "Escape" && !loginModal.open && mobileMenu.classList.contains("open")) {
+      setMenuOpen(false);
+      mobileToggle.focus();
     }
-  });
-
-  loginForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("login-email").value.trim();
-    closeModal();
-    loginForm.reset();
-    showToast(`Welcome to ElderCare${email ? ` (${email})` : ""}.`);
   });
 
   // Learn More button gentle feedback
