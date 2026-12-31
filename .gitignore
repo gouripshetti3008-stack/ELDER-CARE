@@ -25,3 +25,8 @@ backend/data/backups/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local data and comparison files
+backend/data/
+github-changes.txt
+local-changes.txt
