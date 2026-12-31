@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnp/
+
+# Build output
+dist/
+backend/target/
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Vercel local cache
+.vercel/
+
+# Backend runtime backups & private user store
+backend/data/backups/
+*.tmp
+*.bak
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -160,6 +160,34 @@ All responses follow:
 
 ---
 
+## Deploying Only on Vercel (React + Serverless API + PostgreSQL)
+
+Vercel cannot run the Java Spring Boot JAR (`backend/`), so this project includes a ready-to-deploy **Vercel Serverless API** (`api/index.js`) backed by **PostgreSQL** (works with **Neon / Vercel Postgres**, **Supabase**, or any Postgres database).
+
+### Files Added for Vercel
+- `vercel.json` — Routes `/api/*` → `/api/index.js` and SPA routes (`/dashboard`, `/residents`, etc.) → `/index.html`.
+- `api/index.js` + `api/_lib/*` — Complete REST API with `pg`, `bcryptjs`, `jsonwebtoken`, RBAC (`ADMIN` / `CAREGIVER`), atomic double-dose protection, stock deduction, and automatic schema creation + demo seeding on first boot.
+- `db/schema.sql` — Standalone idempotent PostgreSQL schema (optional to run manually in Supabase/Neon SQL Editor).
+- `.env.example` & `.gitignore` — Environment template and safe ignore rules.
+
+### Step-by-Step Vercel Setup
+1. **Create a PostgreSQL Database** (free tier):
+   - From Vercel Dashboard → **Storage** → **Create Database** → **Neon (Postgres)** *(auto-adds `DATABASE_URL` / `POSTGRES_URL`)*, **or**
+   - From **Supabase** → New Project → copy the **Connection String (URI)**.
+2. **Push this project to GitHub** (`.gitignore` already excludes `node_modules/`, `dist/`, `.env`, and `backend/target/`).
+3. **Import the repo in Vercel** (Framework Preset: **Vite**, Build Command: `npm run build`, Output Directory: `dist`).
+4. **Add Environment Variables** in Vercel → **Settings → Environment Variables**:
+   - `DATABASE_URL` — your PostgreSQL connection string *(required if not auto-linked by Vercel Storage)*
+   - `JWT_SECRET` — a long random string, **at least 32 characters** *(required — API fails closed without it)*
+   - `SEED_DEMO_DATA` — `true` for demo data (`admin@eldercare.org` / `password123`, `meera@eldercare.org` / `caregiver123`), or `false` for a clean production database
+5. **Deploy!**
+   - Verify `https://YOUR-APP.vercel.app/api/health` returns `{"success":true,"data":{"status":"UP","database":"postgresql",...}}`.
+   - Open `https://YOUR-APP.vercel.app` — Login, Dashboard, Residents, Medications, Schedules, Alerts, Reports, and Settings persist across all users and devices in PostgreSQL.
+
+*(Your existing `backend/` Java Spring Boot project remains completely intact for local development via Vite's `/api` proxy → `http://localhost:8080`.)*
+
+---
+
 ## Troubleshooting
 - **`401 Unauthorized`:** Sign in via `/login` so a fresh JWT is stored in `localStorage` (`eldercare_jwt_token`).
 - **CORS error:** Ensure the frontend runs on `http://localhost:5173` (or update `ELDERCARE_CORS_ORIGINS`).
