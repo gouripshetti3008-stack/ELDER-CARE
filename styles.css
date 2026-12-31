@@ -1,0 +1,340 @@
+:root {
+  --primary-blue: #0b5ed7;
+  --primary-blue-bright: #1363df;
+  --primary-blue-dark: #094db3;
+  --navy: #0f1f3d;
+  --body-text: #4a5568;
+  --sky-tint: #e8f1ff;
+  --sky-mid: #f5f9ff;
+  --pill-bg: #dcebff;
+  --teal: #00b4d8;
+  --white: #ffffff;
+  --border-subtle: #e4edf9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--body-text);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Sticky Navbar */
+.site-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(220, 235, 255, 0.85);
+  box-shadow: 0 2px 16px rgba(15, 31, 61, 0.045);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.scrolled {
+  box-shadow: 0 4px 22px rgba(15, 31, 61, 0.08);
+  background: rgba(255, 255, 255, 0.985);
+}
+
+/* Navigation links */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #36455e;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--primary-blue);
+  background-color: rgba(220, 235, 255, 0.55);
+}
+
+.nav-link.active {
+  background-color: var(--pill-bg);
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+
+.nav-link.active:hover {
+  background-color: #cfe3ff;
+}
+
+/* Primary & Secondary CTA Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, var(--primary-blue-bright) 0%, var(--primary-blue) 100%);
+  color: var(--white);
+  font-weight: 600;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(11, 94, 215, 0.24);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease, background 0.22s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(11, 94, 215, 0.32);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary svg {
+  transition: transform 0.22s ease;
+}
+
+.btn-primary.has-arrow:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--primary-blue);
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1.75px solid var(--primary-blue);
+  cursor: pointer;
+  text-decoration: none;
+  backdrop-filter: blur(4px);
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--pill-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 94, 215, 0.14);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Hero Section Background */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg,
+      #dcebff 0%,
+      #e8f1ff 28%,
+      #f3f8ff 56%,
+      #fafdff 82%,
+      #ffffff 100%);
+}
+
+/* Subtle ambient glow on left of hero */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: -100px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(232, 241, 255, 0.2) 55%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Seamless horizontal blend for right-hand photo on desktop */
+.hero-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero-photo-bg {
+    position: absolute;
+    inset: 0 0 0 32%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 85% 18%;
+    -webkit-mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.16) 8%,
+        rgba(0, 0, 0, 0.72) 19%,
+        #000000 29%);
+    mask-image: linear-gradient(to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.16) 8%,
+        rgba(0, 0, 0, 0.72) 19%,
+        #000000 29%);
+  }
+
+  /* Extra soft atmospheric tint overlay so text column and image share one luminous light field */
+  .hero-photo-fade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg,
+        #eef5ff 0%,
+        rgba(238, 245, 255, 0.85) 8%,
+        rgba(243, 248, 255, 0.38) 18%,
+        rgba(245, 249, 255, 0.05) 28%,
+        rgba(255, 255, 255, 0) 36%),
+      linear-gradient(180deg,
+        rgba(232, 241, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0) 14%,
+        rgba(255, 255, 255, 0) 82%,
+        rgba(232, 241, 255, 0.24) 100%);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 90% 18%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 18%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000000 18%);
+  }
+
+  .hero-photo-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        #f1f6ff 0%,
+        rgba(241, 246, 255, 0.25) 16%,
+        rgba(255, 255, 255, 0) 35%);
+    pointer-events: none;
+  }
+}
+
+/* Faint ECG heart watermark floating gently */
+.ecg-float {
+  animation: ecgPulseFloat 6s ease-in-out infinite;
+}
+
+@keyframes ecgPulseFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-6deg);
+    opacity: 0.42;
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(-5deg);
+    opacity: 0.54;
+  }
+}
+
+/* Mobile menu panel animation */
+.mobile-menu {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.25s ease;
+}
+
+.mobile-menu.open {
+  max-height: 360px;
+  opacity: 1;
+}
+
+/* Login Modal transition */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+/* Subtle entrance animation */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 0.08s;
+}
+
+.delay-2 {
+  animation-delay: 0.16s;
+}
+
+.delay-3 {
+  animation-delay: 0.24s;
+}
+
+.delay-4 {
+  animation-delay: 0.32s;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ecg-float,
+  .animate-fade-up {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
